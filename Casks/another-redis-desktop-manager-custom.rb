@@ -10,18 +10,19 @@ cask "another-redis-desktop-manager-custom" do
   # 关键配置：指定安装到 /Applications 的文件
   app "Another Redis Desktop Manager.app"
 
-  # 安装后的自动处理脚本
-  postflight do
-    # 1. 修复可执行文件权限 (chmod +x)
-    executable = "#{appdir}/Another Redis Desktop Manager.app/Contents/MacOS/Another Redis Desktop Manager"
-    if File.exist?(executable)
-      system_command "/bin/chmod", args: ["+x", executable], sudo: true
-    end
+  # 安装后的自动处理步骤
+  postflight_steps do
+    # 修复可执行文件权限；文件不存在时由 Homebrew 跳过该步骤。
+    set_permissions "Another Redis Desktop Manager.app/Contents/MacOS/Another Redis Desktop Manager",
+                    "0755",
+                    base: :appdir,
+                    recursive: false
 
-    # 2. 移除隔离属性，解决“无法打开”的问题
-    system_command "/usr/bin/xattr",
-                   args: ["-rd", "com.apple.quarantine", "#{appdir}/Another Redis Desktop Manager.app"],
-                   sudo: true
+    # 移除隔离属性，解决“无法打开”的问题。
+    run "/usr/bin/xattr",
+        args: ["-rd", "com.apple.quarantine", "{{appdir}}/Another Redis Desktop Manager.app"],
+        sudo: true,
+        must_succeed: false
   end
 
   # 可选：配置卸载时自动清理的缓存和偏好设置
