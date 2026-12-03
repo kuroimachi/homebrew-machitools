@@ -1,8 +1,8 @@
 class Goto < Formula
   desc "ssh管理工具"
   homepage "https://github.com/kuroimachi/goto"
-  url "https://github.com/kuroimachi/goto/releases/download/v1.0.4/goto"
-  sha256 "60119306a731a14010f4dfb5cf8aba495722765aa35f5c6ff8a4caa960875fb0"
+  url "https://github.com/kuroimachi/goto/releases/download/v1.0.5/goto"
+  sha256 "85f5c0cab72833d72950ee3699020a91527e6192211d3d04d6041f71de2562c5"
 
   def install
     bin.install "goto"
