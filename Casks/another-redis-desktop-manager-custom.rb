@@ -1,6 +1,6 @@
 cask "another-redis-desktop-manager-custom" do
-  version "1.0.10"
-  sha256 "7c2c9311d9c09eba76adbf8211fe47c9388661e73016c85fb935435490d66571"
+  version "1.0.11"
+  sha256 "f5d0603d32140b7198f73327364555ff759acca3c0c93b5a831d39ff618c263f"
 
   url "https://github.com/kuroimachi/AnotherRedisDesktopManager/releases/download/v#{version}/Another.Redis.Desktop.Manager.zip"
   name "Another Redis Desktop Manager"
